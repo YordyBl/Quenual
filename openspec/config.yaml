@@ -1,0 +1,47 @@
+project: consultora
+artifact_store: hybrid
+strict_tdd: false
+context:
+  - Repo currently contains no application source files.
+  - Present directories: api/, app/, .atl/.
+  - No package manager manifest or language module file was detected.
+  - No test runner, coverage tool, linter, formatter, or type checker was detected.
+  - No project AI convention files were detected.
+testing:
+  detected: 2026-06-20
+  strict_tdd_reason: No test runner was detected in the repository.
+  runner:
+    available: false
+    framework: null
+    command: null
+  layers:
+    unit:
+      available: false
+      tool: null
+    integration:
+      available: false
+      tool: null
+    e2e:
+      available: false
+      tool: null
+  coverage:
+    available: false
+    command: null
+  quality:
+    linter:
+      available: false
+      command: null
+    type_checker:
+      available: false
+      command: null
+    formatter:
+      available: false
+      command: null
+phases:
+  propose: required
+  spec: required
+  design: required
+  tasks: required
+  apply: required
+  verify: required
+  archive: required
