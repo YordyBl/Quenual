@@ -23,7 +23,7 @@ export function SiteFooter() {
           {/* Nav */}
           <div>
             <h3 className="text-sm font-semibold text-foreground">
-              Pages
+              Páginas
             </h3>
             <ul className="mt-3 space-y-2">
               {siteConfig.nav.map((item) => (
@@ -42,7 +42,7 @@ export function SiteFooter() {
           {/* Contact */}
           <div className="sm:col-span-2 lg:col-span-1">
             <h3 className="text-sm font-semibold text-foreground">
-              Contact
+              Contacto
             </h3>
             <div className="mt-3 flex flex-col gap-2">
               <Button variant="link" className="h-auto justify-start p-0 text-sm" asChild>
@@ -64,8 +64,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} {siteConfig.brand.name}. All rights
-          reserved.
+          &copy; {new Date().getFullYear()} {siteConfig.brand.name}. Todos los derechos
+          reservados.
         </div>
       </div>
     </footer>

@@ -27,15 +27,17 @@ export function ContactCard({
     <div
       className={cn(
         "rounded-lg border p-6 sm:p-8",
-        primary ? "border-primary/40 bg-card" : "border-border bg-card",
+        primary
+          ? "border-primary/60 bg-primary/5 ring-1 ring-primary/10"
+          : "border-border bg-card",
         className,
       )}
     >
-      <span className="mb-3 inline-block text-xs font-medium tracking-widest text-muted-foreground uppercase">
+      <span className="mb-3 inline-block text-xs font-medium tracking-wide text-muted-foreground">
         {label}
       </span>
       <h3 className="text-xl font-semibold text-foreground">{title}</h3>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
       <div className="mt-6">

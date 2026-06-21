@@ -19,10 +19,10 @@ const bodyFont = Inter({
 export const metadata: Metadata = {
   title: {
     template: "%s | Quenual",
-    default: "Quenual — Digital Solutions for Startups & Founders",
+    default: "Quenual — Soluciones digitales para startups y fundadores",
   },
   description:
-    "Quenual delivers corporate and social digital solutions for startups and founders. Build, optimize, and validate your digital products with expert guidance.",
+    "Quenual entrega soluciones digitales corporativas y sociales para startups y fundadores. Construí, optimizá y validá tus productos digitales con un socio técnico disciplinado.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="es" className="dark">
       <body
         className={`${displayFont.variable} ${bodyFont.variable} min-h-screen bg-background font-sans antialiased`}
       >

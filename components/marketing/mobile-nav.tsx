@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -11,12 +12,15 @@ type MobileNavProps = {
 };
 
 export function MobileNav({ open, onClose }: MobileNavProps) {
+  const pathname = usePathname();
+
   return (
     <>
       {/* Backdrop */}
       <div
         className={cn(
           "fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300",
+          "motion-safe:transition-opacity motion-safe:duration-300",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={onClose}
@@ -26,17 +30,18 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
       {/* Panel */}
       <nav
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-72 flex-col border-l border-border bg-background p-6 shadow-2xl transition-transform duration-300",
+          "fixed inset-y-0 right-0 z-50 flex w-72 flex-col border-l border-border bg-background p-6 shadow-2xl",
+          "motion-safe:transition-transform motion-safe:duration-300",
           open ? "translate-x-0" : "translate-x-full",
         )}
-        aria-label="Mobile navigation"
+        aria-label="Navegación móvil"
       >
         {/* Close button */}
         <div className="flex items-center justify-end">
           <button
             onClick={onClose}
             className="rounded-md p-1.5 text-muted-foreground transition-colors hover:text-foreground"
-            aria-label="Close navigation"
+            aria-label="Cerrar navegación"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +67,12 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               <Link
                 href={item.href}
                 onClick={onClose}
-                className="block rounded-md px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-accent"
+                className={cn(
+                  "block rounded-md px-3 py-2 text-base transition-colors hover:bg-accent",
+                  pathname === item.href
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground",
+                )}
               >
                 {item.label}
               </Link>

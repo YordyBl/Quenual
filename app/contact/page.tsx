@@ -1,80 +1,76 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/content/site";
 import { SectionShell } from "@/components/marketing/section-shell";
+import { PageIntro } from "@/components/marketing/page-intro";
 import { ContactCard } from "@/components/marketing/contact-card";
 import { CtaStrip } from "@/components/marketing/cta-strip";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contacto",
   description:
-    "Reach Quenual via WhatsApp or email. We respond the same business day — no forms, no bots, direct conversation.",
+    "Contactá a Quenual por WhatsApp o correo electrónico. Sin formularios, sin bots — una conversación directa con el equipo.",
 };
 
 export default function ContactPage() {
+  const { contact, pages } = siteConfig;
+
   return (
     <>
-      {/* Header */}
+      {/* ── Page header ── shared intro component */}
       <SectionShell className="pt-24 sm:pt-32">
-        <div className="mx-auto max-w-3xl">
-          <p className="mb-3 text-sm font-medium tracking-widest text-primary uppercase">
-            Direct conversation
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Contact
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Choose how you want to reach us. No forms, no bots — just a direct
-            conversation with the team behind Quenual.
-          </p>
-        </div>
+        <PageIntro
+          eyebrow={pages.contact.eyebrow}
+          title={pages.contact.title}
+          intro={pages.contact.intro}
+        />
       </SectionShell>
 
-      {/* Contact Channels */}
+      {/* ── Contact channels ── WhatsApp primary, email secondary */}
       <SectionShell>
         <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
           <ContactCard
-            label="Primary channel"
+            label="Canal principal"
             title="WhatsApp"
-            description="Fastest path to a real conversation. We reply the same business day — share your idea and we will take it from there."
-            actionLabel="Message via WhatsApp"
-            actionHref={siteConfig.contact.whatsappHref}
+            description="El camino más rápido a una conversación real. Respondemos el mismo día hábil — compartí tu idea y la tomamos desde ahí."
+            actionLabel="Escribir por WhatsApp"
+            actionHref={contact.whatsappHref}
             primary
           />
           <ContactCard
-            label="Formal channel"
-            title="Email"
-            description="Prefer a formal thread? Write us with your project details, scope, or timeline. We follow up within one business day."
-            actionLabel={siteConfig.contact.emailLabel}
-            actionHref={siteConfig.contact.emailHref}
+            label="Canal formal"
+            title="Correo electrónico"
+            description="¿Preferís un hilo formal? Escribinos con los detalles de tu proyecto, alcance o plazos. Te respondemos en un día hábil."
+            actionLabel={contact.emailLabel}
+            actionHref={contact.emailHref}
           />
         </div>
       </SectionShell>
 
-      {/* Response Framing — stronger founder-facing */}
+      {/* ── Response flow ── qué esperar después de contactarnos */}
       <SectionShell>
         <div className="mx-auto max-w-3xl">
           <div className="rounded-lg border border-border bg-card px-6 py-10 sm:px-12">
             <div className="mx-auto max-w-2xl">
               <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                What happens after you reach out
+                Qué pasa después de que nos escribís
               </h2>
 
               <div className="mt-10 space-y-8">
                 {[
                   {
                     step: "01",
-                    title: "You write us",
-                    body: "Tell us what you are building, optimizing, or validating. No formal brief required — a few sentences are enough.",
+                    title: "Nos escribís",
+                    body: "Contanos qué estás construyendo, optimizando o validando. No necesitás un brief formal — unas frases alcanzan.",
                   },
                   {
                     step: "02",
-                    title: "We respond fast",
-                    body: "Expect a reply the same business day. We ask clarifying questions and confirm if we are the right fit.",
+                    title: "Respondemos rápido",
+                    body: "Esperá una respuesta el mismo día hábil. Hacemos preguntas para aclarar el contexto y confirmamos si somos el socio adecuado.",
                   },
                   {
                     step: "03",
-                    title: "We propose next steps",
-                    body: "If there is a match, we outline a practical starting point — a scope call, a lightweight audit, or a direct engagement.",
+                    title: "Proponemos próximos pasos",
+                    body: "Si hay encaje, definimos un punto de partida práctico — una llamada de alcance, una auditoría ligera o un primer compromiso directo.",
                   },
                 ].map((item) => (
                   <div key={item.step} className="flex gap-5">
@@ -97,16 +93,16 @@ export default function ContactPage() {
         </div>
       </SectionShell>
 
-      {/* Treeline divider */}
+      {/* ── Treeline divider */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="treeline-divider" aria-hidden="true" />
       </div>
 
-      {/* Final CTA */}
+      {/* ── Final CTA ── persistent dual-channel */}
       <SectionShell>
         <CtaStrip
-          title="Ready to talk?"
-          description="Start a conversation via WhatsApp or email — whichever suits you. We are here for startups and founders who mean business."
+          title="¿Listo para empezar?"
+          description="Empezá una conversación por WhatsApp o correo — lo que te quede más cómodo. Estamos para fundadores que van en serio."
         />
       </SectionShell>
     </>

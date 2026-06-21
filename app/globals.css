@@ -164,3 +164,33 @@
 @utility text-display {
   font-family: var(--font-display);
 }
+
+/* ------------------------------------------------------------------ */
+/*  Image reveal animation — subtle fade-up for hero and key images,  */
+/*  gated by motion-safe so users with reduced-motion see static img. */
+/* ------------------------------------------------------------------ */
+
+@keyframes image-reveal {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion-safe section entrance — lightweight dissolve for first     */
+/*  content blocks only. No stagger system.                           */
+/* ------------------------------------------------------------------ */
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

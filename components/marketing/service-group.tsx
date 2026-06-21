@@ -13,6 +13,7 @@ export function ServiceGroup({
   title,
   shortLabel,
   description,
+  situation,
   services,
   ctaLabel,
   variant = "card",
@@ -29,11 +30,24 @@ export function ServiceGroup({
           <h3 className="text-xl font-semibold text-foreground">{title}</h3>
         </div>
 
-        {/* Description + services */}
+        {/* Situation → outcomes → inventory → CTA */}
         <div className="mt-4 grid gap-6 sm:grid-cols-[1fr_2fr]">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {description}
-          </p>
+          <div>
+            {/* Situation: when this fits */}
+            <p className="text-xs font-medium tracking-wide text-primary">
+              Cuándo aplica
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {situation}
+            </p>
+            {/* Outcomes: what moves */}
+            <p className="mt-4 text-xs font-medium tracking-wide text-muted-foreground">
+              Qué lográs
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {description}
+            </p>
+          </div>
           <div>
             <ul className="grid gap-2 sm:grid-cols-2">
               {services.map((svc) => (
@@ -52,7 +66,7 @@ export function ServiceGroup({
             <div className="mt-5">
               <Button size="sm" asChild>
                 <a
-                  href={`${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(`Hi Quenual, I'm interested in ${title}`)}`}
+                  href={`${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(`Hola Quenual, me interesa ${title}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -66,7 +80,7 @@ export function ServiceGroup({
     );
   }
 
-  // Card variant (backward-compatible, but de-emoji-fied)
+  // Card variant — compact situation framing
   return (
     <div
       className={cn(
@@ -74,10 +88,16 @@ export function ServiceGroup({
         className,
       )}
     >
-      <span className="mb-3 inline-block text-xs font-medium tracking-widest text-primary uppercase">
+      <span className="mb-3 inline-block text-xs font-medium tracking-wide text-primary">
         {shortLabel} &mdash; {title}
       </span>
       <p className="text-sm text-muted-foreground">{description}</p>
+      {situation && (
+        <p className="mt-3 rounded-md border border-border/50 bg-muted/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          <span className="font-medium text-foreground">Cuándo aplica: </span>
+          {situation}
+        </p>
+      )}
       <ul className="mt-4 space-y-1.5">
         {services.map((service) => (
           <li
@@ -95,7 +115,7 @@ export function ServiceGroup({
       <div className="mt-6">
         <Button asChild>
           <a
-            href={`${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(`Hi Quenual, I'm interested in ${title}`)}`}
+            href={`${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(`Hola Quenual, me interesa ${title}`)}`}
             target="_blank"
             rel="noopener noreferrer"
           >

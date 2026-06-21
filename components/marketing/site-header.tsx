@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "@/components/marketing/mobile-nav";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -27,7 +30,12 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className={cn(
+                  "text-sm transition-colors hover:text-foreground",
+                  pathname === item.href
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground",
+                )}
               >
                 {item.label}
               </Link>
@@ -51,7 +59,7 @@ export function SiteHeader() {
           <button
             className="flex items-center justify-center rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground sm:hidden"
             onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation"
+            aria-label="Abrir navegación"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

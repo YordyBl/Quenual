@@ -1,1 +1,1 @@
-self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/home/yordypc/Escritorio/Proyectos/consultora/app/layout":["static/media/e4af272ccee01ff0-s.p.woff2","static/media/fa3e259cafa8f47e-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';
+self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/home/yordypc/Escritorio/Proyectos/consultora/app/layout":["static/media/fa3e259cafa8f47e-s.p.woff2","static/media/e4af272ccee01ff0-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';

@@ -5,18 +5,23 @@ import { cn } from "@/lib/utils";
 type CtaStripProps = {
   title?: string;
   description?: string;
+  variant?: "default" | "light";
   className?: string;
 };
 
 export function CtaStrip({
-  title = "Ready to start?",
-  description = "Let us know what you are building, optimizing, or validating. We respond via WhatsApp the same business day.",
+  title = "¿Listo para empezar?",
+  description = "Contanos qué estás construyendo, optimizando o validando. Respondemos por WhatsApp el mismo día hábil.",
+  variant = "default",
   className,
 }: CtaStripProps) {
+  const isLight = variant === "light";
+
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card px-6 py-12 text-center sm:px-12",
+        "rounded-2xl px-6 py-12 text-center sm:px-12",
+        isLight ? "bg-transparent" : "border border-border bg-card",
         className,
       )}
     >
@@ -33,7 +38,7 @@ export function CtaStrip({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Message via WhatsApp
+            Escribinos por WhatsApp
           </a>
         </Button>
         <Button variant="outline" size="lg" asChild>

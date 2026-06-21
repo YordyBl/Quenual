@@ -33,3 +33,9 @@ pnpm-debug.log*
 .vscode/
 /.vercel/
 /.turbo/
+
+# generated project metadata
+.atl/.skill-registry.cache.json
+
+# local design/tooling state
+.impeccable/config.local.json
